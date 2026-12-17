@@ -67,3 +67,41 @@ jobs:
       - name: Deploy cache to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+  push-wechat:
+    # Explicit opt-in. Missing credentials never disable public collection/Pages.
+    if: always() && needs.collect.outputs.has-cache == 'true' && vars.WX_PUSH_ENABLED == 'true'
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@c51defed3c66206641406608e98ae1bd1e8d327f
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Restore private push checkpoint
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .sync-private/checkpoint.json
+          key: wechat-push-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: wechat-push-v1-
+      - name: Validate and push to WeChat
+        id: push
+        run: npm run push
+        env:
+          WX_PUSH_ENABLED: 'true'
+          WX_APP_ID: ${{ secrets.WX_APP_ID }}
+          WX_APP_SECRET: ${{ secrets.WX_APP_SECRET }}
+          WX_CLOUD_ENV: ${{ vars.WX_CLOUD_ENV }}
+      - name: Save confirmed writes for the next run
+        if: always() && steps.push.outcome != 'skipped' && hashFiles('.sync-private/checkpoint.json') != ''
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .sync-private/checkpoint.json
+          key: wechat-push-v1-${{ github.run_id }}-${{ github.run_attempt }}

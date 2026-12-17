@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "collect": "node collect.cjs",
+    "push": "node push.cjs",
     "test": "node --test test/*.test.cjs"
   },
   "dependencies": {
