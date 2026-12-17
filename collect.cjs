@@ -9,7 +9,7 @@ const fresh = (value, now, age) => Number.isFinite(Date.parse(value)) && +now >=
 async function retry(fn) {
   for (let i = 0; ; i++) {
     try { return await fn(); } catch (error) {
-      if (i >= 2 || !/timeout|timed out|超时|ECONN|ETIMEDOUT|EAI_AGAIN|HTTP 50[234]/i.test(error.message)) throw error;
+      if (i >= 2 || !/timeout|timed out|超时|ECONN|ETIMEDOUT|EAI_AGAIN|HTTP 5\d\d/i.test(error.message)) throw error;
       await new Promise(resolve => setTimeout(resolve, 1000 * 2 ** i));
     }
   }

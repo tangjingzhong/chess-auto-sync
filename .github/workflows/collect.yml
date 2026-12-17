@@ -1,7 +1,7 @@
 name: Collect public chess updates
 on:
   schedule:
-    - cron: '7,37 * * * *'
+    - cron: '17,47 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
