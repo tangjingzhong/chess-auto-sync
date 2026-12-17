@@ -89,8 +89,11 @@ async function collect({ directory = path.join(__dirname, 'docs'), now = new Dat
   // a failed fetch as an empty catalog. Keep a bounded recent working set.
   for (const kind of ['master', 'event']) {
     const ids = kind === 'master' ? games.map(row => row.sourceId) : summaries.map(row => row.tourId);
-    const rows = (ids.length ? ids.map(id => [id, state[kind][id]]) : Object.entries(state[kind]))
-      .filter(([, row]) => row && fresh(row.checkedAt, now, 3 * 86400000));
+    const retainPrevious = !ids.length || reports[kind].errors.length;
+    const candidates = [...ids.map(id => [String(id), state[kind][id]]), ...(retainPrevious ? Object.entries(state[kind]) : [])];
+    const rows = [...new Map(candidates).entries()]
+      .filter(([, row]) => row && fresh(row.checkedAt, now, 3 * 86400000))
+      .slice(0, kind === 'master' ? 60 : 120);
     state[kind] = Object.fromEntries(rows);
     const output = packets(kind, rows.map(([, row]) => row), now);
     await fs.mkdir(path.join(directory, kind), { recursive: true });

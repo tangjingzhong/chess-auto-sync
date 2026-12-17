@@ -44,3 +44,19 @@ test('mixed home entries stay out of chess catalog; detail failure preserves the
   assert.equal(packet.items[0].body, undefined);
   assert.match(report.reports.event.errors[0], /detail offline/);
 });
+test('one successful master page cannot discard records from a failed page', async t => {
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'chess-collect-'));
+  t.after(() => fs.rm(directory, { recursive: true, force: true }));
+  const checkedAt = '2026-12-16T12:00:00.000Z';
+  await fs.writeFile(path.join(directory, 'state.json'), JSON.stringify({ master: { OLD: { command: { action: 'ingest', game: { sourceId: 'OLD' }, body: '{}' }, checkedAt } }, event: {} }));
+  const report = await collect({ directory, now,
+    fetchMaster: async url => {
+      if (!url.includes('page=1')) throw Error('offline');
+      return '<div class="xg-row"><a href="/xqgame/gview.asp?id=NEW">棋谱</a><div class="xg-game">红 先胜 黑</div><div class="xg-match">测试赛</div><div class="xg-meta">2026-12-17</div><div class="xg-pages"><a href="?tab=new&page=2">2</a></div>';
+    }, fetchEvent: async () => { throw Error('offline'); } });
+  assert.equal(report.reports.master.discovered, 1);
+  assert.equal(report.cached.master, 1);
+  const packet = JSON.parse(await fs.readFile(path.join(directory, 'master/00.json')));
+  assert.equal(packet.items[0].game.sourceId, 'OLD');
+  assert.deepEqual(packet.checkedAt, [checkedAt]);
+});
