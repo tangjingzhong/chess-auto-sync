@@ -1,8 +1,8 @@
 name: Collect public chess updates
 on:
   schedule:
-    # Temporary five-minute schedule while validating first automatic delivery.
-    - cron: '*/5 * * * *'
+    # Every half hour, away from the busiest top-of-hour window.
+    - cron: '17,47 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
