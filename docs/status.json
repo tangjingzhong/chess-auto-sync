@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-17T05:30:04.226Z",
+  "status": "partial",
+  "reports": {
+    "master": {
+      "errors": [
+        "044467B8F7155B: 广象网 HTTP 522"
+      ],
+      "discovered": 40,
+      "refreshed": 39
+    },
+    "event": {
+      "errors": [],
+      "discovered": 99,
+      "refreshed": 12
+    }
+  },
+  "cached": {
+    "master": 39,
+    "event": 99
+  }
+}
