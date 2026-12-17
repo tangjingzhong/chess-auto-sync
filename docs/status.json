@@ -1,13 +1,11 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-17T19:21:10.885Z",
-  "status": "partial",
+  "generatedAt": "2026-12-17T23:05:10.216Z",
+  "status": "success",
   "reports": {
     "master": {
-      "errors": [
-        "page 2: 广象网请求超时"
-      ],
-      "discovered": 20,
+      "errors": [],
+      "discovered": 40,
       "refreshed": 0
     },
     "event": {
