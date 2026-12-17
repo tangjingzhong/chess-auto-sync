@@ -1,0 +1,12 @@
+{
+  "name": "chess-auto-sync-cache",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "collect": "node collect.cjs",
+    "test": "node --test test/*.test.cjs"
+  },
+  "dependencies": {
+    "cheerio": "1.0.0-rc.12"
+  }
+}

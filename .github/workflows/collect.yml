@@ -1,0 +1,69 @@
+name: Collect public chess updates
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: chess-public-cache
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      has-cache: ${{ steps.cache.outputs.ready }}
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+      - uses: actions/setup-node@c51defed3c66206641406608e98ae1bd1e8d327f
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - name: Fetch and validate public sources
+        id: collect
+        continue-on-error: true
+        run: npm run collect
+      - name: Preserve cache for the next scheduled run
+        if: always() && steps.collect.outcome != 'skipped'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh public chess cache'
+            git push
+          fi
+      - name: Check deployable cache
+        id: cache
+        if: always()
+        run: |
+          if test -f docs/master/00.json && test -f docs/event/00.json; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        if: always() && steps.cache.outputs.ready == 'true'
+        with:
+          path: docs
+      - name: Report source failures
+        if: steps.collect.outcome == 'failure'
+        run: |
+          echo 'Source fetch had failures; valid cached packets have been retained.'
+          exit 1
+  deploy:
+    if: always() && needs.collect.outputs.has-cache == 'true'
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy cache to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
