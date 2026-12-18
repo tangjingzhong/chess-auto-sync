@@ -1,15 +1,12 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-18T08:49:24.596Z",
-  "status": "partial",
+  "generatedAt": "2026-12-18T15:45:52.815Z",
+  "status": "success",
   "reports": {
     "master": {
-      "errors": [
-        "page 1: 广象网请求超时",
-        "page 2: 广象网 HTTP 522"
-      ],
-      "discovered": 0,
-      "refreshed": 0
+      "errors": [],
+      "discovered": 40,
+      "refreshed": 40
     },
     "event": {
       "errors": [],
