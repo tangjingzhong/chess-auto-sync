@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-18T23:42:22.812Z",
+  "generatedAt": "2026-12-19T02:42:08.052Z",
   "status": "success",
   "reports": {
     "master": {
       "errors": [],
-      "discovered": 40,
+      "discovered": 34,
       "refreshed": 0
     },
     "event": {
@@ -15,7 +15,7 @@
     }
   },
   "cached": {
-    "master": 40,
+    "master": 34,
     "event": 99
   }
 }
