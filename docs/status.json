@@ -1,11 +1,13 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-19T08:37:25.903Z",
-  "status": "success",
+  "generatedAt": "2026-12-19T14:40:33.850Z",
+  "status": "partial",
   "reports": {
     "master": {
-      "errors": [],
-      "discovered": 5,
+      "errors": [
+        "page 2: 广象网列表未识别到棋谱，可能是页面改版或访问失败"
+      ],
+      "discovered": 2,
       "refreshed": 2
     },
     "event": {
@@ -15,7 +17,7 @@
     }
   },
   "cached": {
-    "master": 5,
+    "master": 7,
     "event": 99
   }
 }
