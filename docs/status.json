@@ -1,14 +1,12 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-22T03:20:03.725Z",
-  "status": "partial",
+  "generatedAt": "2026-12-22T10:49:26.959Z",
+  "status": "success",
   "reports": {
     "master": {
-      "errors": [
-        "page 1: 广象网请求超时"
-      ],
-      "discovered": 3,
-      "refreshed": 0
+      "errors": [],
+      "discovered": 9,
+      "refreshed": 3
     },
     "event": {
       "errors": [],
@@ -17,7 +15,7 @@
     }
   },
   "cached": {
-    "master": 6,
+    "master": 9,
     "event": 99
   }
 }
