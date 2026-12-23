@@ -1,16 +1,14 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-23T10:56:38.518Z",
+  "generatedAt": "2026-12-23T17:54:00.422Z",
   "status": "partial",
   "reports": {
     "master": {
       "errors": [
-        "048071BBE42CD5: 广象网 HTTP 522",
-        "0480714DEF82E6: 接口棋步数量与完整棋步数据不一致",
-        "048071649A6571: 接口棋步数量与完整棋步数据不一致"
+        "0480714DEF82E6: 接口棋步数量与完整棋步数据不一致"
       ],
-      "discovered": 38,
-      "refreshed": 9
+      "discovered": 40,
+      "refreshed": 12
     },
     "event": {
       "errors": [],
@@ -19,7 +17,7 @@
     }
   },
   "cached": {
-    "master": 40,
+    "master": 52,
     "event": 99
   }
 }
