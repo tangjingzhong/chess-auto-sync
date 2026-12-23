@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-22T23:05:11.907Z",
+  "generatedAt": "2026-12-23T03:19:29.775Z",
   "status": "partial",
   "reports": {
     "master": {
       "errors": [
-        "04807149930756: 接口棋步数量与完整棋步数据不一致",
+        "0480714DEF82E6: 接口棋步数量与完整棋步数据不一致",
         "048071649A6571: 接口棋步数量与完整棋步数据不一致"
       ],
-      "discovered": 17,
-      "refreshed": 0
+      "discovered": 33,
+      "refreshed": 21
     },
     "event": {
       "errors": [],
@@ -18,7 +18,7 @@
     }
   },
   "cached": {
-    "master": 15,
+    "master": 36,
     "event": 99
   }
 }
