@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-23T17:54:00.422Z",
+  "generatedAt": "2026-12-23T22:55:35.549Z",
   "status": "partial",
   "reports": {
     "master": {
@@ -8,7 +8,7 @@
         "0480714DEF82E6: 接口棋步数量与完整棋步数据不一致"
       ],
       "discovered": 40,
-      "refreshed": 12
+      "refreshed": 2
     },
     "event": {
       "errors": [],
