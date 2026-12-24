@@ -1,14 +1,12 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-24T10:28:34.614Z",
-  "status": "partial",
+  "generatedAt": "2026-12-24T17:27:28.991Z",
+  "status": "success",
   "reports": {
     "master": {
-      "errors": [
-        "0480714DEF82E6: 接口棋步数量与完整棋步数据不一致"
-      ],
+      "errors": [],
       "discovered": 40,
-      "refreshed": 22
+      "refreshed": 18
     },
     "event": {
       "errors": [],
@@ -17,7 +15,7 @@
     }
   },
   "cached": {
-    "master": 56,
+    "master": 40,
     "event": 99
   }
 }
