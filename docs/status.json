@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-26T15:41:25.916Z",
+  "generatedAt": "2026-12-26T19:43:21.837Z",
   "status": "success",
   "reports": {
     "master": {
       "errors": [],
       "discovered": 39,
-      "refreshed": 33
+      "refreshed": 3
     },
     "event": {
       "errors": [],
