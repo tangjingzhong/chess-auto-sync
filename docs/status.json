@@ -1,12 +1,15 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-27T02:34:15.560Z",
-  "status": "success",
+  "generatedAt": "2026-12-27T09:27:47.680Z",
+  "status": "partial",
   "reports": {
     "master": {
-      "errors": [],
-      "discovered": 39,
-      "refreshed": 0
+      "errors": [
+        "046921694EE885: 广象网 HTTP 522",
+        "04692171EC427B: 广象网 HTTP 522"
+      ],
+      "discovered": 40,
+      "refreshed": 13
     },
     "event": {
       "errors": [],
@@ -15,7 +18,7 @@
     }
   },
   "cached": {
-    "master": 39,
+    "master": 52,
     "event": 99
   }
 }
