@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-29T23:36:49.691Z",
+  "generatedAt": "2026-12-30T03:45:24.216Z",
   "status": "partial",
   "reports": {
     "master": {
       "errors": [
-        "page 1: 广象网请求超时"
+        "page 1: 广象网 HTTP 522"
       ],
       "discovered": 20,
-      "refreshed": 0
+      "refreshed": 15
     },
     "event": {
       "errors": [],
