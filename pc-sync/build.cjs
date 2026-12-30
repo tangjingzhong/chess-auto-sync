@@ -29,7 +29,7 @@ for(const e of entries){
 }
 catalog.sort((a,b)=>order.indexOf(a.group)-order.indexOf(b.group)||(a.group==='games'?cmp(b.latestDate,a.latestDate):a.group==='strategy'?a.firstLevel-b.firstLevel:a.order-b.order)||cmp(a.name,b.name));
 const byType={};entries.forEach(e=>byType[e.type]=(byType[e.type]||0)+1);
-const sync={source:'wechat-cloud-published',snapshotDate:report.completedAt.slice(0,10),completedAt:report.completedAt,total:entries.length,byType,liveVerified:!(report.incompleteFields||[]).length,incompleteFields:report.incompleteFields||[],sha256:crypto.createHash('sha256').update(fs.readFileSync(path.join(snap,'manuals.json'))).digest('hex')};
+const sync={source:'wechat-cloud-published',snapshotDate:report.completedAt.slice(0,10),completedAt:report.completedAt,total:entries.length,byType,liveVerified:!(report.incompleteFields||[]).length,incompleteFields:report.incompleteFields||[],sha256:crypto.createHash('sha256').update(fs.readFileSync(path.join(snap,'manuals.json'))).update(fs.readFileSync(path.join(snap,'events.json'))).digest('hex')};
 const publicEvents=events.filter(e=>e.name&&e.hidden!==true&&(!e.status||e.status==='published'||e.status==='active'||e.status==='finished'||e.status==='upcoming'||e.status==='ongoing')).map(e=>pick(e,['_id','tourId','name','place','startDate','endDate','rounds','url','source','lastSyncedAt','regulation','details','description']));
 const stage=path.resolve('.sync-private/pc-stage');fs.mkdirSync(stage,{recursive:true});
 const write=(f,data)=>fs.writeFileSync(path.join(stage,f),JSON.stringify(data));
@@ -49,3 +49,17 @@ function writeManifest(){
  const live={source:'wechat-cloud-published',sourceGeneratedAt:report.completedAt,version:sync.sha256,manuals:[],events:[]};
  fs.writeFileSync(path.join(site,'live-updates.json'),JSON.stringify(live));
 }
+
+// Publish changes relative to the fixed snapshot already hosted on the PC site.
+const {hash}=require('./fingerprint.cjs');
+const baseline=require('./baseline.json'),records={},changed=new Set(),removed=[];
+for(const row of rows){
+ if(row.status!=='published'||!groups[row.type])continue;
+ if(baseline.hashes[row._id]!==hash(row)){records[row._id]=row;changed.add(row._id);}
+}
+for(const id of Object.keys(baseline.hashes))if(!ids.has(id))removed.push(id);
+const delta={schema:2,base:baseline.base,version:sync.sha256,sourceGeneratedAt:report.completedAt,
+ entries:entries.filter(e=>changed.has(e._id)),order:entries.map(e=>e._id),records,removed,catalog,
+ bookCatalog:catalog.filter(c=>c.group==='books'),events:publicEvents,sync};
+fs.writeFileSync(path.join(site,'delta.json'),JSON.stringify(delta));
+console.log('PC delta',changed.size,'changed,',removed.length,'removed');
